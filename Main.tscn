@@ -1,0 +1,68 @@
+[gd_scene load_steps=7 format=3 uid="uid://p1vxrf8jmi1e"]
+
+[ext_resource type="Script" uid="uid://g1kpoal00gk" path="res://Main.cs" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://bi50jnqe85dc" path="res://Player1.cs" id="2_cm0pq"]
+[ext_resource type="Texture2D" uid="uid://u1o5au6s45pt" path="res://white_square.png" id="2_uu6xs"]
+[ext_resource type="Script" uid="uid://dcsynqxdsggvl" path="res://Ball.cs" id="3_r0du0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glv2v"]
+size = Vector2(16, 388)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uu6xs"]
+size = Vector2(19, 17)
+
+[node name="Main" type="Node2D"]
+position = Vector2(-1, 0)
+script = ExtResource("1_glv2v")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -1363.0
+offset_top = -11.0
+offset_right = -213.0
+offset_bottom = 628.0
+color = Color(0, 0, 0, 1)
+
+[node name="StartButton" type="Button" parent="."]
+offset_left = 445.0
+offset_top = 285.0
+offset_right = 706.0
+offset_bottom = 381.0
+text = "Play"
+
+[node name="Player1" type="Area2D" parent="."]
+position = Vector2(10, 341)
+script = ExtResource("2_cm0pq")
+
+[node name="Player1Shape" type="CollisionShape2D" parent="Player1"]
+shape = SubResource("RectangleShape2D_glv2v")
+
+[node name="Player1Color" type="Sprite2D" parent="Player1"]
+position = Vector2(0.5, 1)
+scale = Vector2(0.265625, 6.09375)
+texture = ExtResource("2_uu6xs")
+
+[node name="Player2" type="Area2D" parent="."]
+position = Vector2(1142, 325)
+
+[node name="Player2Shape" type="CollisionShape2D" parent="Player2"]
+shape = SubResource("RectangleShape2D_glv2v")
+
+[node name="Player2Color" type="Sprite2D" parent="Player2"]
+position = Vector2(0.5, 1)
+scale = Vector2(0.265625, 6.09375)
+texture = ExtResource("2_uu6xs")
+
+[node name="Ball" type="Area2D" parent="."]
+position = Vector2(575, 300)
+script = ExtResource("3_r0du0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball"]
+shape = SubResource("RectangleShape2D_uu6xs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball"]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_uu6xs")
+
+[connection signal="GameInProgress" from="." to="Player1" method="GameInProgress"]
+[connection signal="GameOver" from="Ball" to="." method="OnBallGameOver"]
+[connection signal="body_entered" from="Ball" to="Player1" method="_on_ball_body_entered"]
