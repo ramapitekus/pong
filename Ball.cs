@@ -1,51 +1,46 @@
 using Godot;
-using System;
-using System.ComponentModel.Design;
-using System.Security.AccessControl;
 
 public partial class Ball : Area2D
 {
-	[Signal]
-	public delegate void GameOverEventHandler();
 	private bool GameInProgress;
-	private int right = 1;
+	private const float Speed = 200f;
 	public Vector2 ScreenSize { get; set; }
 	private Vector2 startPosition;
+	private Vector2 velocity;
 	public override void _Ready()
 	{
 		Hide();
 		startPosition = Position;
 		ScreenSize = GetViewportRect().Size;
-		var startButton = GetNode<Button>("../StartButton");
-		startButton.Pressed += OnStartButtonPressed;
-		AreaEntered += OnAreaEntered;
+		AreaEntered += _ => { velocity.X *= -1; };
+		velocity = Vector2.Zero;
+		velocity.X = -1;
+		velocity.Y = 0.5F;
 	}
 
-	public void OnStartButtonPressed()
+	public void OnGameStateChange()
 	{
-		Show();
-		GameInProgress = true;
+		GameInProgress = !GameInProgress;
+		Visible = GameInProgress;
+		Position = startPosition;
 	}
 
 	public override void _Process(double delta)
 	{
-		var velocity = Vector2.Zero;
-		velocity.X = -1;
-		velocity.Y = 0;
+		// TODO: Nejak randomizovat ten smer
 		if (GameInProgress)
 		{
-			Position += right * velocity * 200f * (float)delta;
-			if (ScreenSize.X < Position.X | 0 > Position.X)
+			Position +=  velocity * Speed * (float)delta;
+			if (ScreenSize.X < Position.X || 0 > Position.X)
 			{
-				GameInProgress = false;
-				EmitSignal(SignalName.GameOver);
-				Position = startPosition;
-				Hide();
+				GameState.Instance.EmitSignal(GameState.SignalName.OnGameStateChange);
+			}
+			if (0 > Position.Y || ScreenSize.Y < Position.Y)
+			{
+
+				GD.Print(Position.Y);
+				velocity.Y *= -1;
 			}
 		}
-	}
-	public void OnAreaEntered(Node2D area)
-	{
-		right *= -1;
 	}
 }

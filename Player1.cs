@@ -1,10 +1,9 @@
 using Godot;
-using System;
-using System.Runtime.CompilerServices;
 
 public partial class Player1 : Area2D
 {
 	private bool IsInProgress = false;
+	private const float Speed = 200f;
 	private Vector2 startPosition;
 	public Vector2 ScreenSize { get; set; }
 	public Vector2 PadelSize { get; set; }
@@ -17,12 +16,12 @@ public partial class Player1 : Area2D
 
 	public override void _Process(double delta)
 	{
+		// Don't let the player move the Padel if game not in progress.
 		if (!IsInProgress)
 		{
 			return;
 		}
 		var velocity = Vector2.Zero;
-		velocity.X = 0;
 		if (Input.IsActionPressed("ui_down") && Position.Y + PadelSize.Y/2 < ScreenSize.Y)
 		{
 			velocity.Y += 1;
@@ -32,12 +31,11 @@ public partial class Player1 : Area2D
 		{
 			velocity.Y -= 1;
 		}
-		Position += velocity * 200f * (float)delta;
+		Position += velocity * Speed * (float)delta;
 	}
 
-	public void GameInProgress()
+	public void OnGameStateChange()
 	{
-		GD.Print("Game state change");
 		IsInProgress = !IsInProgress;
 		if (IsInProgress)
 		{

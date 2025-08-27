@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://p1vxrf8jmi1e"]
+[gd_scene load_steps=8 format=3 uid="uid://p1vxrf8jmi1e"]
 
-[ext_resource type="Script" uid="uid://g1kpoal00gk" path="res://Main.cs" id="1_glv2v"]
 [ext_resource type="Script" uid="uid://bi50jnqe85dc" path="res://Player1.cs" id="2_cm0pq"]
+[ext_resource type="Script" uid="uid://cnugrb2mef25c" path="res://StartButton.cs" id="2_fos0i"]
 [ext_resource type="Texture2D" uid="uid://u1o5au6s45pt" path="res://white_square.png" id="2_uu6xs"]
 [ext_resource type="Script" uid="uid://dcsynqxdsggvl" path="res://Ball.cs" id="3_r0du0"]
+[ext_resource type="Script" uid="uid://xw34o7d0fkhn" path="res://GameState.cs" id="6_3dxm6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_glv2v"]
 size = Vector2(16, 388)
@@ -13,7 +14,6 @@ size = Vector2(19, 17)
 
 [node name="Main" type="Node2D"]
 position = Vector2(-1, 0)
-script = ExtResource("1_glv2v")
 
 [node name="Background" type="ColorRect" parent="."]
 offset_left = -1363.0
@@ -28,6 +28,7 @@ offset_top = 285.0
 offset_right = 706.0
 offset_bottom = 381.0
 text = "Play"
+script = ExtResource("2_fos0i")
 
 [node name="Player1" type="Area2D" parent="."]
 position = Vector2(10, 341)
@@ -63,6 +64,9 @@ shape = SubResource("RectangleShape2D_uu6xs")
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("2_uu6xs")
 
-[connection signal="GameInProgress" from="." to="Player1" method="GameInProgress"]
-[connection signal="GameOver" from="Ball" to="." method="OnBallGameOver"]
-[connection signal="body_entered" from="Ball" to="Player1" method="_on_ball_body_entered"]
+[node name="GameState" type="Node" parent="."]
+script = ExtResource("6_3dxm6")
+
+[connection signal="OnGameStateChange" from="GameState" to="StartButton" method="OnGameStateChange"]
+[connection signal="OnGameStateChange" from="GameState" to="Player1" method="OnGameStateChange"]
+[connection signal="OnGameStateChange" from="GameState" to="Ball" method="OnGameStateChange"]
