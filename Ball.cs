@@ -27,18 +27,16 @@ public partial class Ball : Area2D
 
 	public override void _Process(double delta)
 	{
-		// TODO: Nejak randomizovat ten smer
 		if (GameInProgress)
 		{
 			Position +=  velocity * Speed * (float)delta;
 			if (ScreenSize.X < Position.X || 0 > Position.X)
 			{
 				GameState.Instance.EmitSignal(GameState.SignalName.OnGameStateChange);
+				velocity.X *= -1;
 			}
 			if (0 > Position.Y || ScreenSize.Y < Position.Y)
 			{
-
-				GD.Print(Position.Y);
 				velocity.Y *= -1;
 			}
 		}

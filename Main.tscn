@@ -1,25 +1,22 @@
-[gd_scene load_steps=8 format=3 uid="uid://p1vxrf8jmi1e"]
+[gd_scene load_steps=7 format=3 uid="uid://p1vxrf8jmi1e"]
 
-[ext_resource type="Script" uid="uid://bi50jnqe85dc" path="res://Player1.cs" id="2_cm0pq"]
 [ext_resource type="Script" uid="uid://cnugrb2mef25c" path="res://StartButton.cs" id="2_fos0i"]
 [ext_resource type="Texture2D" uid="uid://u1o5au6s45pt" path="res://white_square.png" id="2_uu6xs"]
 [ext_resource type="Script" uid="uid://dcsynqxdsggvl" path="res://Ball.cs" id="3_r0du0"]
+[ext_resource type="Script" uid="uid://c2clt4hlvggvv" path="res://PlayerPadle.cs" id="5_fos0i"]
 [ext_resource type="Script" uid="uid://xw34o7d0fkhn" path="res://GameState.cs" id="6_3dxm6"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_glv2v"]
-size = Vector2(16, 388)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uu6xs"]
-size = Vector2(19, 17)
+size = Vector2(18, 18)
 
 [node name="Main" type="Node2D"]
 position = Vector2(-1, 0)
 
 [node name="Background" type="ColorRect" parent="."]
-offset_left = -1363.0
-offset_top = -11.0
-offset_right = -213.0
-offset_bottom = 628.0
+offset_left = -15.0
+offset_top = -14.0
+offset_right = 1172.0
+offset_bottom = 656.0
 color = Color(0, 0, 0, 1)
 
 [node name="StartButton" type="Button" parent="."]
@@ -29,29 +26,6 @@ offset_right = 706.0
 offset_bottom = 381.0
 text = "Play"
 script = ExtResource("2_fos0i")
-
-[node name="Player1" type="Area2D" parent="."]
-position = Vector2(10, 341)
-script = ExtResource("2_cm0pq")
-
-[node name="Player1Shape" type="CollisionShape2D" parent="Player1"]
-shape = SubResource("RectangleShape2D_glv2v")
-
-[node name="Player1Color" type="Sprite2D" parent="Player1"]
-position = Vector2(0.5, 1)
-scale = Vector2(0.265625, 6.09375)
-texture = ExtResource("2_uu6xs")
-
-[node name="Player2" type="Area2D" parent="."]
-position = Vector2(1142, 325)
-
-[node name="Player2Shape" type="CollisionShape2D" parent="Player2"]
-shape = SubResource("RectangleShape2D_glv2v")
-
-[node name="Player2Color" type="Sprite2D" parent="Player2"]
-position = Vector2(0.5, 1)
-scale = Vector2(0.265625, 6.09375)
-texture = ExtResource("2_uu6xs")
 
 [node name="Ball" type="Area2D" parent="."]
 position = Vector2(575, 300)
@@ -67,6 +41,33 @@ texture = ExtResource("2_uu6xs")
 [node name="GameState" type="Node" parent="."]
 script = ExtResource("6_3dxm6")
 
+[node name="PlayerPadle" type="Area2D" parent="."]
+script = ExtResource("5_fos0i")
+
+[node name="Polygon2D" type="Polygon2D" parent="PlayerPadle"]
+position = Vector2(-131, -13)
+scale = Vector2(1.05511, 1.00565)
+polygon = PackedVector2Array(129.844, 159.1, 127.001, 328.145, 137.426, 292.347, 136.356, 222.212)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="PlayerPadle"]
+position = Vector2(-131, -13)
+scale = Vector2(1.05511, 1.00565)
+polygon = PackedVector2Array(129.844, 159.1, 127.001, 328.145, 137.426, 292.347, 136.356, 222.212)
+
+[node name="EnemyPadle" type="Area2D" parent="."]
+position = Vector2(1138, 0)
+script = ExtResource("5_fos0i")
+
+[node name="Polygon2D" type="Polygon2D" parent="EnemyPadle"]
+position = Vector2(-131, -13)
+scale = Vector2(1.05511, 1.00565)
+polygon = PackedVector2Array(129.844, 159.1, 127.001, 328.145, 137.426, 292.347, 136.356, 222.212)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="EnemyPadle"]
+position = Vector2(-131, -13)
+scale = Vector2(1.05511, 1.00565)
+polygon = PackedVector2Array(129.844, 159.1, 127.001, 328.145, 137.426, 292.347, 136.356, 222.212)
+
 [connection signal="OnGameStateChange" from="GameState" to="StartButton" method="OnGameStateChange"]
-[connection signal="OnGameStateChange" from="GameState" to="Player1" method="OnGameStateChange"]
 [connection signal="OnGameStateChange" from="GameState" to="Ball" method="OnGameStateChange"]
+[connection signal="OnGameStateChange" from="GameState" to="PlayerPadle" method="OnGameStateChange"]
